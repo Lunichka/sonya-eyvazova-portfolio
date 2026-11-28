@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sonya Eyvazova Contacts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Mynerve&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* Layout: one sheet. A large tilted portrait on the left, the ways to reach Sonya on the right as big serif lines on thin rules. */
+.sheet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px);align-items:center;min-height:min(100vh,940px);padding-block:120px 72px}
+.portrait{aspect-ratio:2/3;width:min(100%,460px);justify-self:center;--rot:-3deg}
+.sheet h1{margin:0;font-size:clamp(72px,9vw,140px);line-height:.9;rotate:-3deg;transform-origin:left;-webkit-text-stroke:clamp(1.2px,.15vw,2.4px) currentColor}
+.lead{margin:22px 0 40px;font:italic 400 clamp(19px,1.6vw,24px)/1.4 var(--f-serif);color:var(--pencil);max-width:36ch}
+.ways{list-style:none;margin:0;padding:0}
+.ways li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid rgba(20,18,16,.45)}
+.ways li:last-child{border-bottom:1px solid rgba(20,18,16,.45)}
+.ways .k{font:italic 400 17px/1.2 var(--f-serif);color:var(--faint)}
+.ways .v{font:500 clamp(24px,2.4vw,36px)/1.15 var(--f-serif);overflow-wrap:anywhere;text-decoration:none;user-select:all}
+.ways .v.plain{user-select:text}
+.ways a.v:hover{color:var(--red)}
+.copy{background:none;border:0;border-bottom:1px solid rgba(20,18,16,.4);padding:8px 2px;min-height:40px;font:400 18px/1 var(--f-hand);letter-spacing:.08em;color:var(--ink);cursor:pointer}
+.copy:hover{color:var(--red);border-color:var(--red)}
+.copy.done{color:var(--red)}
+@media (max-width:899px){
+  .sheet{grid-template-columns:1fr;padding-top:104px;gap:48px;min-height:0}
+  .portrait{width:min(78%,380px)}
+  .ways li{grid-template-columns:minmax(0,1fr) auto}
+  .ways .k{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Sonya Eyvazova, home">SE</a>
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="photos.html">PHOTOS</a>
+    <a class="tab" href="#" title="Coming soon">VIDEO</a>
+    <a class="tab" href="cv.html">CV</a>
+    <a class="tab" href="contacts.html" aria-current="page">CONTACT</a>
+  </nav>
+  <span class="clock" id="clock">BARCELONA</span>
+</header>
+
+<main class="sheet pad">
+  <figure class="shot portrait"><div class="clip"><img src="img/c1.jpg" alt="Sonya Eyvazova, black and white close-up"></div></figure>
+  <div>
+    <h1 class="hand">Contacts</h1>
+    <svg class="underline in" viewBox="0 0 300 40" aria-hidden="true"><path d="M4 22 C60 10 120 30 180 16 S260 8 296 20 M30 32 C90 24 160 36 240 26"/></svg>
+    <p class="lead">Based in Barcelona, available for travel. No agency at the moment, so castings and bookings go directly to Sonya.</p>
+    <ul class="ways">
+      <li><span class="k">Email</span><a class="v" id="mail" href="mailto:eyvazovasonya@gmail.com">eyvazovasonya@gmail.com</a><button type="button" class="copy" data-copy="eyvazovasonya@gmail.com">Copy</button></li>
+      <li><span class="k">Phone</span><span class="v" id="tel">+34 666 24 61 95</span><button type="button" class="copy" data-copy="+34666246195">Copy</button></li>
+      <li><span class="k">WhatsApp</span><a class="v plain" href="https://wa.me/34666246195" target="_blank" rel="noopener">Write on WhatsApp ↗</a><span></span></li>
+      <li><span class="k">Agent</span><span class="v plain">None at the moment</span><span></span></li>
+    </ul>
+  </div>
+</main>
+<footer class="end pad">
+  <a href="index.html">Back to the Album</a>
+  <a href="cv.html">← CV</a>
+</footer>
+<script src="common.js"></script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.dataset.copy, ok=function(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1600)};
+    var sel=function(){var el=b.previousElementSibling, r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected, press Ctrl+C'};
+    try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}
+  });
+});
+</script>
+</body>
+</html>
