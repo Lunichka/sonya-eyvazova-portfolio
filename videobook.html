@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sonya Eyvazova Videobook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Mynerve&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* Layout: title and lead, then the showreel as one wide screen, then scenes in three, self-tapes by language in four, behind the scenes as tilted phone frames. Every screen is a "coming soon" filler for now. */
+.opening{padding-block:128px 40px}
+.opening h1{margin:0;font-size:clamp(84px,12vw,190px);line-height:.88;rotate:-3deg;transform-origin:left;-webkit-text-stroke:clamp(1.4px,.18vw,2.8px) currentColor}
+.lead{margin:22px 0 0 .3em;max-width:44ch;font:italic 400 clamp(20px,1.7vw,26px)/1.4 var(--f-serif);color:var(--pencil)}
+.reel{padding-block:40px 96px}
+.reel .shot{aspect-ratio:16/9;width:min(100%,1180px);--rot:-1deg}
+.reel .cap{width:min(100%,1180px)}
+.block{padding-block:72px;border-top:1px solid rgba(20,18,16,.15)}
+.block h2{margin:0 0 12px;font-size:clamp(34px,3.4vw,48px);line-height:1}
+.block .sub{margin:0 0 44px;font:italic 400 19px/1.4 var(--f-serif);color:var(--pencil);max-width:56ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+.grid3 .shot{aspect-ratio:16/9}
+.grid3 > div:nth-child(1) .shot{--rot:-1.5deg}.grid3 > div:nth-child(2) .shot{--rot:1deg;margin-top:28px}.grid3 > div:nth-child(3) .shot{--rot:-.5deg}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px}
+.grid4 .shot{aspect-ratio:3/4}
+.grid4 > div:nth-child(odd) .shot{--rot:-2deg}.grid4 > div:nth-child(even) .shot{--rot:1.5deg;margin-top:36px}
+.phones{display:flex;justify-content:center;gap:clamp(24px,5vw,80px);padding-top:12px}
+.phones > div{width:min(30%,260px)}
+.phones .shot{aspect-ratio:9/16}
+.phones > div:nth-child(1) .shot{--rot:-5deg}.phones > div:nth-child(2) .shot{--rot:2deg;margin-top:48px}.phones > div:nth-child(3) .shot{--rot:6deg}
+@media (max-width:999px){.grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:699px){
+  .opening{padding-top:108px}
+  .opening h1{font-size:clamp(52px,16vw,84px)}
+  .reel{padding-bottom:64px}
+  .block{padding-block:56px}
+  .grid3{grid-template-columns:1fr;gap:40px}.grid3 > div .shot{margin-top:0!important}
+  .grid4{gap:32px 20px}
+  .phones{gap:14px}.phones > div{width:33%}.phones > div:nth-child(2) .shot{margin-top:28px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Sonya Eyvazova, home">SE</a>
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="photos.html">PHOTOS</a>
+    <a class="tab" href="videobook.html" aria-current="page">VIDEO</a>
+    <a class="tab" href="cv.html">CV</a>
+    <a class="tab" href="contacts.html">CONTACT</a>
+  </nav>
+  <span class="clock" id="clock">BARCELONA</span>
+</header>
+
+<main>
+  <section class="opening pad" aria-labelledby="t">
+    <h1 id="t" class="hand">Videobook</h1>
+    <svg class="underline in" viewBox="0 0 300 40" aria-hidden="true"><path d="M4 22 C60 10 120 30 180 16 S260 8 296 20 M30 32 C90 24 160 36 240 26"/></svg>
+    <p class="lead">Showreel, self-tapes and scenes. The videos are being edited now and will appear here soon.</p>
+  </section>
+
+  <section class="reel pad" aria-label="Showreel">
+    <figure class="shot"><div class="clip screen"><img src="img/v-reel.jpg" alt=""><span class="soon">showreel coming soon</span></div></figure>
+    <p class="cap"><b>Showreel</b><span>one to two minutes</span></p>
+  </section>
+
+  <section class="block pad rv" aria-labelledby="sc">
+    <h2 id="sc" class="hand">Scenes</h2>
+    <p class="sub">Separate pieces by type, each with its title, year and length once they are ready.</p>
+    <div class="grid3">
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-tape.jpg" alt=""><span class="soon sm">coming soon</span></div></figure><p class="cap"><b>Self-tapes</b><span>casting tapes</span></p></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-film.jpg" alt=""><span class="soon sm">coming soon</span></div></figure><p class="cap"><b>Short films</b><span>scenes</span></p></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-ad.jpg" alt=""><span class="soon sm">coming soon</span></div></figure><p class="cap"><b>Commercials</b><span>ads and music videos</span></p></div>
+    </div>
+  </section>
+
+  <section class="block pad rv" aria-labelledby="ln">
+    <h2 id="ln" class="hand">In four languages</h2>
+    <p class="sub">Short self-tapes, twenty to thirty seconds each, so a casting can hear how Sonya sounds in every language she works in.</p>
+    <div class="grid4">
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-en.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>English</b><span>conversational</span></p></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-es.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>Spanish</b><span>fluent</span></p></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-ru.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>Russian</b><span>native</span></p></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-ua.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>Ukrainian</b><span>native</span></p></div>
+    </div>
+  </section>
+
+  <section class="block pad rv" aria-labelledby="bt">
+    <h2 id="bt" class="hand">Behind the scenes</h2>
+    <p class="sub">Vertical clips from shoots and rehearsals.</p>
+    <div class="phones">
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-bts1.jpg" alt=""><span class="soon sm">soon</span></div></figure></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-bts2.jpg" alt=""><span class="soon sm">soon</span></div></figure></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-bts3.jpg" alt=""><span class="soon sm">soon</span></div></figure></div>
+    </div>
+  </section>
+
+  <footer class="end pad">
+    <a href="index.html">Back to the Album</a>
+    <a href="cv.html">CV →</a>
+  </footer>
+</main>
+<script src="common.js"></script>
+</body>
+</html>

@@ -70,3 +70,19 @@ a{color:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .pre{opacity:1;transform:none}.underline{clip-path:none}
 }
+
+/* video fillers: a dark screen with a slow still, scan lines and a hand-written "coming soon" until real videos arrive */
+.screen{position:relative;background:#141210;isolation:isolate}
+.screen img{position:absolute;inset:0;opacity:.5;filter:grayscale(.35) contrast(1.05);animation:drift 20s ease-in-out infinite alternate}
+.shot:hover .screen img{opacity:.62}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.screen::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.screen::after{content:"";position:absolute;left:0;right:0;height:22%;top:-25%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(243,236,225,.07),transparent);animation:sweep 6s linear infinite}
+@keyframes sweep{to{top:110%}}
+.screen .soon{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;rotate:-4deg;white-space:nowrap;
+  font:400 clamp(26px,3.4vw,52px)/1 var(--f-hand);letter-spacing:.08em;color:var(--paper);-webkit-text-stroke:.5px currentColor}
+.screen .soon.sm{font-size:clamp(20px,1.9vw,28px)}
+.cap{margin:14px 0 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.cap b{font:500 clamp(22px,1.9vw,27px)/1.15 var(--f-serif)}
+.cap span{font:italic 400 17px/1.2 var(--f-serif);color:var(--faint);text-align:right}
+main,.intro,.opening{overflow-x:clip}
