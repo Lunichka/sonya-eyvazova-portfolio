@@ -145,6 +145,7 @@ a{color:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .pre{opacity:1;transform:none}.scribble{clip-path:none}
 }
+@media (max-width:699px){body,.top.scrolled,.opening,.sheet,.end{background-image:url(img/grain.png)!important;background-size:320px 320px!important;background-repeat:repeat!important;background-attachment:scroll!important}}
 </style>
 </head>
 <body>
@@ -178,7 +179,7 @@ a{color:inherit}
 <main id="album"></main>
 
 <footer class="end">
-  <a href="index.html">Back to the Album</a>
+  <a href="index.html">Back to the main page</a>
   <a href="#t">Up</a>
 </footer>
 
@@ -282,7 +283,7 @@ a{color:inherit}
   function onScroll(){
     ticking=false; top.classList.toggle('scrolled',window.scrollY>40);
     var mid=window.innerHeight*0.4, act=-1;
-    secs.forEach(function(s,i){var r=s.getBoundingClientRect(); if(r.top<mid) act=i; if(!reduce) films[i].style.setProperty('--par',(r.top*-0.08).toFixed(1)+'px')});
+    secs.forEach(function(s,i){var r=s.getBoundingClientRect(); if(r.top<mid) act=i; var fm=s.querySelector('.film'); if(!reduce&&fm) fm.style.setProperty('--par',(r.top*-0.08).toFixed(1)+'px')});
     links.forEach(function(l,i){l.classList.toggle('on',i===act)});
   }
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();

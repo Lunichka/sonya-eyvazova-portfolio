@@ -86,3 +86,4 @@ a{color:inherit}
 .cap b{font:500 clamp(22px,1.9vw,27px)/1.15 var(--f-serif)}
 .cap span{font:italic 400 17px/1.2 var(--f-serif);color:var(--faint);text-align:right}
 main,.intro,.opening{overflow-x:clip}
+@media (max-width:699px){body,.top.scrolled,.opening,.sheet,.end{background-image:url(img/grain.png)!important;background-size:320px 320px!important;background-repeat:repeat!important;background-attachment:scroll!important}}

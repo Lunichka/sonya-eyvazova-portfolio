@@ -34,8 +34,9 @@
 .block{padding-block:72px;border-top:1px solid rgba(20,18,16,.15)}
 .block h2{margin:0 0 12px;font-size:clamp(34px,3.4vw,48px);line-height:1}
 .block .sub{margin:0 0 44px;font:italic 400 19px/1.4 var(--f-serif);color:var(--pencil);max-width:56ch}
-.clip-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
-.clip-row > div:first-child .shot{aspect-ratio:16/9;--rot:-1deg}
+.clip-row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.clip-row > div:first-child .shot{aspect-ratio:9/16;--rot:-1deg}
+.clip-row video{width:100%;height:100%;object-fit:cover;display:block;background:#111}
 .stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:12px}
 .stills .shot{aspect-ratio:3/4}
 .stills > div:nth-child(1) .shot{--rot:-3deg}.stills > div:nth-child(2) .shot{--rot:2deg;margin-top:24px}.stills > div:nth-child(3) .shot{--rot:-1deg}
@@ -43,7 +44,7 @@
 @media (max-width:899px){
   .intro{grid-template-columns:minmax(0,1fr);padding-top:104px;gap:56px}
   .arch-wrap{width:min(78%,380px);order:0;margin-top:24px}
-  .clip-row{grid-template-columns:1fr}
+  .clip-row{grid-template-columns:1fr}.clip-row > div:first-child{width:min(72%,340px)}
   .block{padding-block:56px}
 }
 @media (max-width:599px){.intro h1{font-size:clamp(44px,12.5vw,56px)}.hi{right:-14%;top:-8%}.facts div{grid-template-columns:110px minmax(0,1fr)}}
@@ -90,9 +91,9 @@
 
   <section class="block pad rv" aria-labelledby="pf">
     <h2 id="pf" class="hand">Front, profile, full length</h2>
-    <p class="sub">A fifteen-second clip that castings usually ask for together with the introduction.</p>
+    <p class="sub">A short studio walk and turnaround that castings usually ask for together with the introduction.</p>
     <div class="clip-row">
-      <div><figure class="shot"><div class="clip screen"><img src="img/p-clip.jpg" alt=""><span class="soon">coming soon</span></div></figure><p class="cap"><b>Turnaround clip</b><span>10 to 15 seconds</span></p></div>
+      <div><figure class="shot"><div class="clip"><video src="video/turnaround.mp4" poster="img/p-turnaround.jpg" controls playsinline muted loop preload="none" aria-label="Walk and turnaround in a studio"></video></div></figure><p class="cap"><b>Walk and turnaround</b><span>12 seconds</span></p></div>
       <div class="stills">
         <div><figure class="shot"><div class="clip"><img src="img/p-front.jpg" alt="Sonya Eyvazova, front, black and white"></div></figure><p class="cap"><b>Front</b></p></div>
         <div><figure class="shot"><div class="clip"><img src="img/p-side.jpg" alt="Sonya Eyvazova, turned to the side, black and white"></div></figure><p class="cap"><b>Side</b></p></div>
@@ -102,7 +103,7 @@
   </section>
 
   <footer class="end pad">
-    <a href="index.html">Back to the Album</a>
+    <a href="index.html">Back to the main page</a>
     <a href="contacts.html">Contacts →</a>
   </footer>
 </main>
