@@ -32,12 +32,12 @@ a{color:inherit}
 .tabs{display:flex;gap:clamp(10px,1.4vw,20px);min-width:0}
 .tab{font:500 10px/1 var(--f-mono);letter-spacing:.08em;padding:8px 12px;background:var(--tape);text-decoration:none;color:var(--ink);
   min-height:30px;display:inline-flex;align-items:center;transition:transform .25s, background .25s;flex:none}
-.tab:nth-child(1){rotate:-2deg}.tab:nth-child(2){rotate:-1deg}.tab:nth-child(3){rotate:1deg}.tab:nth-child(4){rotate:-2.5deg}
+.tab:nth-child(1){rotate:-2deg}.tab:nth-child(2){rotate:-1deg}.tab:nth-child(3){rotate:1deg}.tab:nth-child(4){rotate:-2.5deg}.tab:nth-child(5){rotate:1.5deg}
 .tab[aria-current="page"],.tab:hover{background:var(--pink)}
 .tab:hover{transform:translateY(-2px);animation:glitch .35s steps(2) 2}
 @keyframes glitch{0%{text-shadow:2px 0 var(--red),-2px 0 var(--pink)}50%{text-shadow:-2px 1px var(--red),2px -1px var(--pink)}100%{text-shadow:none}}
 .clock{margin-left:auto;font:500 10px/1 var(--f-mono);letter-spacing:.12em;color:var(--faint);font-variant-numeric:tabular-nums}
-@media (max-width:599px){.top{gap:14px}.tabs{gap:9px}.tab{padding:7px 9px;font-size:9px;min-height:28px}.clock{display:none}}
+@media (max-width:599px){.top{gap:10px}.tabs{gap:5px}.tab{padding:7px 6px;font-size:8.5px;letter-spacing:.03em;min-height:28px}.clock{display:none}}
 
 /* hand-written headings */
 .hand{font-family:var(--f-hand);font-weight:400;letter-spacing:.08em;-webkit-text-stroke:.6px currentColor}
