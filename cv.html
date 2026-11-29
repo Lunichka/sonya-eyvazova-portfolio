@@ -34,10 +34,18 @@
 .docs span{position:relative}
 .docs span::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-6px;height:10px;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M1 6 C25 2 50 9 75 4 S95 5 99 3' fill='none' stroke='%23E63926' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>") center/100% 100% no-repeat;opacity:.8}
+.dl{margin:36px 0 0 .3em;display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 36px}
+.dl b{font:400 20px/1 var(--f-hand);letter-spacing:.1em;color:var(--pencil);font-weight:400}
+.dl a{position:relative;font:500 clamp(22px,1.9vw,27px)/1.2 var(--f-serif);text-decoration:none}
+.dl a::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-6px;height:10px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M1 6 C25 2 50 9 75 4 S95 5 99 3' fill='none' stroke='%23E63926' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>") center/100% 100% no-repeat;opacity:.8;clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.6,.1,.2,1)}
+.dl a:hover::after,.dl a:focus-visible::after{clip-path:inset(0 0 0 0)}
+.dl a small{font:italic 400 .68em/1 var(--f-serif);color:var(--faint);margin-left:.35em}
 .note{margin:28px 0 0;font:italic 400 19px/1.4 var(--f-serif);color:var(--pencil);max-width:60ch}
 
 @media (max-width:999px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr;gap:40px}}
 @media (max-width:799px){
+  .dl b{flex-basis:100%}
   .opening{grid-template-columns:1fr;min-height:0;padding-top:110px;gap:40px}
   .pair{height:auto;aspect-ratio:1/1.05}
   .block{padding-block:56px}
@@ -62,6 +70,7 @@
       <h1 id="t" class="hand">CV</h1>
       <svg class="underline in" viewBox="0 0 300 40" aria-hidden="true"><path d="M4 22 C60 10 120 30 180 16 S260 8 296 20 M30 32 C90 24 160 36 240 26"/></svg>
       <p class="lead">Sonya Eyvazova, actress and model based in Barcelona. Playing age 18 to 30. Trained in ballet, speaks four languages.</p>
+      <p class="dl"><b>DOWNLOAD CV</b><a href="files/Sonya_Eyvazova_CV_EN.pdf" download>English <small>PDF</small></a><a href="files/Sonya_Eyvazova_CV_ES.pdf" download>Español <small>PDF</small></a></p>
     </div>
     <div class="pair">
       <figure class="shot s1"><div class="clip"><img src="img/cv1.jpg" alt="Sonya Eyvazova sitting on a chair, black and white"></div></figure>
@@ -72,7 +81,7 @@
   <section class="block pad rv" aria-labelledby="m">
     <h2 id="m" class="hand">Measurements</h2>
     <dl class="facts">
-      <div><dt>Height</dt><dd>169 <small>cm</small></dd></div>
+      <div><dt>Height</dt><dd>170 <small>cm</small></dd></div>
       <div><dt>Weight</dt><dd>50 <small>kg</small></dd></div>
       <div><dt>Bust, waist, hips</dt><dd>85 / 57 / 90 <small>cm</small></dd></div>
       <div><dt>Clothing size</dt><dd>XS–S <small>EU 34–36</small></dd></div>
@@ -94,7 +103,7 @@
           <li>Russian <span>native</span></li>
           <li>Ukrainian <span>native</span></li>
           <li>Spanish <span>fluent</span></li>
-          <li>English <span>conversational</span></li>
+          <li>English <span>intermediate</span></li>
         </ul>
       </div>
       <div>

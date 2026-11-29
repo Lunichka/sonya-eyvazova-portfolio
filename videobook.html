@@ -21,6 +21,9 @@
 .block .sub{margin:0 0 44px;font:italic 400 19px/1.4 var(--f-serif);color:var(--pencil);max-width:56ch}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
 .grid3 .shot{aspect-ratio:16/9}
+.film{background:#0d0c0b}
+.cap.two{display:block}.cap.two span{display:block;margin-top:6px;text-align:left}
+.film video{display:block;width:100%;height:100%;object-fit:contain;background:#0d0c0b}
 .grid3 > div:nth-child(1) .shot{--rot:-1.5deg}.grid3 > div:nth-child(2) .shot{--rot:1deg;margin-top:28px}.grid3 > div:nth-child(3) .shot{--rot:-.5deg}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px}
 .grid4 .shot{aspect-ratio:3/4}
@@ -57,7 +60,7 @@
   <section class="opening pad" aria-labelledby="t">
     <h1 id="t" class="hand">Videobook</h1>
     <svg class="underline in" viewBox="0 0 300 40" aria-hidden="true"><path d="M4 22 C60 10 120 30 180 16 S260 8 296 20 M30 32 C90 24 160 36 240 26"/></svg>
-    <p class="lead">Showreel, self-tapes and scenes. The videos are being edited now and will appear here soon.</p>
+    <p class="lead">Showreel, self-tapes and scenes. The first scenes are up; the rest are being edited and will appear here soon.</p>
   </section>
 
   <section class="reel pad" aria-label="Showreel">
@@ -69,8 +72,8 @@
     <h2 id="sc" class="hand">Scenes</h2>
     <p class="sub">Separate pieces by type, each with its title, year and length once they are ready.</p>
     <div class="grid3">
-      <div><figure class="shot"><div class="clip screen"><img src="img/v-tape.jpg" alt=""><span class="soon sm">coming soon</span></div></figure><p class="cap"><b>Self-tapes</b><span>casting tapes</span></p></div>
-      <div><figure class="shot"><div class="clip screen"><img src="img/v-film.jpg" alt=""><span class="soon sm">coming soon</span></div></figure><p class="cap"><b>Short films</b><span>scenes</span></p></div>
+      <div><figure class="shot"><div class="clip film"><video src="video/cicadas.mp4?v=3" poster="img/v-cicadas.jpg?v=2" controls muted loop playsinline preload="none" aria-label="Scenes from the series Cicadas, directed by Evgeny Stychkin"></video></div></figure><p class="cap two"><b>Cicadas</b><span>Classmate Sasha in a TV series by Evgeny Stychkin</span></p></div>
+      <div><figure class="shot"><div class="clip film"><video src="video/white-list.mp4?v=3" poster="img/v-white-list.jpg?v=2" controls muted loop playsinline preload="none" aria-label="Scene from The White List, directed by Alisa Khazanova"></video></div></figure><p class="cap two"><b>The White List</b><span>Lucy in a feature film by Alisa Khazanova</span></p></div>
       <div><figure class="shot"><div class="clip screen"><img src="img/v-ad.jpg" alt=""><span class="soon sm">coming soon</span></div></figure><p class="cap"><b>Commercials</b><span>ads and music videos</span></p></div>
     </div>
   </section>
@@ -79,7 +82,7 @@
     <h2 id="ln" class="hand">In four languages</h2>
     <p class="sub">Short self-tapes, twenty to thirty seconds each, so a casting can hear how Sonya sounds in every language she works in.</p>
     <div class="grid4">
-      <div><figure class="shot"><div class="clip screen"><img src="img/v-en.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>English</b><span>conversational</span></p></div>
+      <div><figure class="shot"><div class="clip screen"><img src="img/v-en.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>English</b><span>intermediate</span></p></div>
       <div><figure class="shot"><div class="clip screen"><img src="img/v-es.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>Spanish</b><span>fluent</span></p></div>
       <div><figure class="shot"><div class="clip screen"><img src="img/v-ru.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>Russian</b><span>native</span></p></div>
       <div><figure class="shot"><div class="clip screen"><img src="img/v-ua.jpg" alt=""><span class="soon sm">soon</span></div></figure><p class="cap"><b>Ukrainian</b><span>native</span></p></div>
