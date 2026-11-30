@@ -4,9 +4,9 @@
   function onScroll() { top && top.classList.toggle('scrolled', window.scrollY > 30) }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  var clock = document.getElementById('clock');
-  function tick() { if (!clock) return; try { clock.textContent = 'BARCELONA ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' }).format(new Date()) } catch (e) { clock.textContent = 'BARCELONA' } }
-  tick(); setInterval(tick, 15000);
+  // var clock = document.getElementById('clock');
+  // function tick() { if (!clock) return; try { clock.textContent = 'BARCELONA ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' }).format(new Date()) } catch (e) { clock.textContent = 'BARCELONA' } }
+  // tick(); setInterval(tick, 15000);
 
   document.querySelectorAll('a[title="Coming soon"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault() }) });
 

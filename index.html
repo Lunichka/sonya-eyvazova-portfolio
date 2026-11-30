@@ -1,191 +1,646 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sonya Eyvazova</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,400&family=Mynerve&family=IBM+Plex+Mono:wght@400&display=swap">
-<style>
-/* Layout: dark grainy slideshow fills the screen; a rounded paper card (1200x700 in the Figma) floats on it with the arch portrait standing on its bottom edge and the menu written around her. Card contents use container units so the composition scales as one piece. */
-:root{
-  --night:#0d0c0b; --paper:#F4EEE5; --ink:#141210; --pencil:#A29C94; --rose:#E59AA6; --red:#E63926;
-  --f-hand:"Mynerve","Caveat","Comic Sans MS",cursive;
-  --f-script:"Allura","Snell Roundhand","Apple Chancery",cursive;
-  --f-serif:"Cormorant Garamond","Times New Roman",serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--night);color:var(--ink);overflow:hidden}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+<!doctype html>
+<html lang="en">
 
-/* ---------- slideshow ---------- */
-.bg{position:fixed;inset:0;overflow:hidden}
-.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transform:scale(1.1);
-  transition:opacity 1.8s ease, transform 7.5s linear;filter:grayscale(.15) contrast(1.05) brightness(.78)}
-.bg img.on{opacity:1;transform:scale(1)}
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.45))}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:40;opacity:.16;mix-blend-mode:screen;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation:grain .9s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sonya Eyvazova</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,400&family=Mynerve&family=IBM+Plex+Mono:wght@400&display=swap">
+  <style>
+    /* Layout: dark grainy slideshow fills the screen; a rounded paper card (1200x700 in the Figma) floats on it with the arch portrait standing on its bottom edge and the menu written around her. Card contents use container units so the composition scales as one piece. */
+    :root {
+      --night: #0d0c0b;
+      --paper: #F4EEE5;
+      --ink: #141210;
+      --pencil: #A29C94;
+      --rose: #E59AA6;
+      --red: #E63926;
+      --f-hand: "Mynerve", "Caveat", "Comic Sans MS", cursive;
+      --f-script: "Allura", "Snell Roundhand", "Apple Chancery", cursive;
+      --f-serif: "Cormorant Garamond", "Times New Roman", serif;
+      --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      color-scheme: dark;
+    }
 
-/* frame counter, a real slide counter */
-.counter{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:30;display:flex;align-items:center;gap:28px;
-  font:400 11px/1 var(--f-mono);letter-spacing:.12em;color:rgba(244,238,229,.85);font-variant-numeric:tabular-nums}
-.bars{display:flex;gap:12px}
-.bars span{width:64px;height:2px;background:rgba(244,238,229,.25);position:relative;overflow:hidden}
-.bars span i{position:absolute;inset:0;background:var(--paper);transform:scaleX(0);transform-origin:left}
-.bars span.done i{transform:scaleX(1)}
-.bars span.run i{animation:fill var(--dur) linear forwards}
-@keyframes fill{to{transform:scaleX(1)}}
+    * {
+      box-sizing: border-box
+    }
 
-/* ---------- card ---------- */
-.wrap{position:relative;z-index:10;height:100%;display:grid;place-items:center;
-  padding:calc(env(safe-area-inset-top,0px) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) max(16px,env(safe-area-inset-left,0px))}
-.card{position:relative;width:min(1200px, 83vw, calc((100vh - 120px) * 1200 / 700));aspect-ratio:1200/700;background:var(--paper);border-radius:calc(36 * 100cqw / 1200);
-  container-type:inline-size;overflow:hidden;transform-origin:50% 50%;transition:transform .8s cubic-bezier(.7,0,.2,1), border-radius .8s}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background:url(img/paper.jpg) center/cover}
-.u{position:absolute}
-.cross{width:calc(18 * 100cqw / 1200);height:calc(18 * 100cqw / 1200)}
-.cross::before,.cross::after{content:"";position:absolute;background:var(--ink)}
-.cross::before{left:50%;top:0;width:1px;height:100%}.cross::after{top:50%;left:0;height:1px;width:100%}
-.c1{left:calc(31 * 100cqw / 1200);top:calc(32 * 100cqw / 1200)}.c2{right:calc(31 * 100cqw / 1200);top:calc(32 * 100cqw / 1200)}
-.c3{left:calc(31 * 100cqw / 1200);bottom:calc(31 * 100cqw / 1200)}.c4{right:calc(31 * 100cqw / 1200);bottom:calc(31 * 100cqw / 1200)}
-.se{left:calc(32 * 100cqw / 1200);top:calc(42 * 100cqw / 1200);font:italic 400 calc(34 * 100cqw / 1200)/1 var(--f-serif)}
-.clock{right:calc(64 * 100cqw / 1200);top:calc(34 * 100cqw / 1200);font:400 calc(11 * 100cqw / 1200)/1 var(--f-mono);letter-spacing:.12em;color:#6d665f;font-variant-numeric:tabular-nums}
-.arch{left:calc(339 * 100cqw / 1200);bottom:0;width:calc(522 * 100cqw / 1200);height:calc(550 * 100cqw / 1200);border-radius:999px 999px 0 0;overflow:hidden;z-index:2}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.card:has(.nav a:hover) .arch img{transform:scale(1.03)}
-.name{left:calc(34 * 100cqw / 1200);top:calc(458 * 100cqw / 1200);margin:0;font:400 calc(82 * 100cqw / 1200)/.86 var(--f-script);color:#1d1a17;rotate:-3deg}
-.role{left:calc(958 * 100cqw / 1200);top:calc(288 * 100cqw / 1200);margin:0;font:400 calc(66 * 100cqw / 1200)/.86 var(--f-script);color:var(--rose);rotate:-4deg}
+    html,
+    body {
+      height: 100%
+    }
 
-/* menu around the arch */
-.nav a{position:absolute;left:calc(var(--cx) * 100cqw / 1200);top:calc(var(--cy) * 100cqw / 1200);translate:-50% -50%;z-index:3;
-  display:grid;justify-items:center;gap:calc(10 * 100cqw / 1200);padding:calc(14 * 100cqw / 1200) calc(22 * 100cqw / 1200);
-  font:400 calc(29 * 100cqw / 1200)/1 var(--f-hand);letter-spacing:.2em;-webkit-text-stroke:calc(.8 * 100cqw / 1200) currentColor;rotate:var(--r,0deg)}
-.nav .star{width:calc(10 * 100cqw / 1200);height:calc(10 * 100cqw / 1200);color:var(--red);transition:transform .5s}
-.nav a:hover .star,.nav a:focus-visible .star{transform:rotate(180deg) scale(1.4)}
-.loop{position:absolute;inset:-12% -10% -18% -12%;width:124%;height:140%;overflow:visible;pointer-events:none}
-.loop{clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.6,.1,.2,1)}
-.loop path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
-.nav a:hover .loop,.nav a:focus-visible .loop{clip-path:inset(0 0 0 0)}
-.nav a.soon{cursor:default}
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--ink);
+      overflow: hidden
+    }
 
-/* leaving for another page: the paper takes the whole screen */
-.leaving .card{transform:scale(var(--grow,3));border-radius:0}
-.leaving .card > *{opacity:0;transition:opacity .25s}
-.leaving .counter{opacity:0}
+    a {
+      color: inherit;
+      text-decoration: none
+    }
 
-/* ---------- phone: tall card, name on top, menu below the arch ---------- */
-@media (max-width:699px){
-  body{overflow:auto}
-  .wrap{height:auto;min-height:100%;padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
-  .card{width:100%;aspect-ratio:auto;border-radius:28px;container-type:normal;display:flex;flex-direction:column;align-items:center;padding:72px 22px 64px}
-  .u{position:static}
-  .cross{position:absolute;width:16px;height:16px}
-  .c1{left:30px;top:24px}.c2{right:30px;top:24px}.c3{left:30px;bottom:24px}.c4{right:30px;bottom:24px}
-  .se{position:absolute;left:52px;top:22px;font-size:26px}
-  .clock{position:absolute;right:56px;top:28px;font-size:10px}
-  .names{display:flex;gap:18px;align-items:flex-start;justify-content:center}
-  .name{font-size:47px;rotate:-3deg}.role{font-size:40px}
-  .arch{position:relative;left:auto;width:min(82%,330px);height:auto;aspect-ratio:346/466;margin-top:28px}
-  .nav{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;row-gap:18px;margin-top:22px}
-  .nav a{position:relative;left:auto;top:auto;translate:none;font-size:17px;letter-spacing:.14em;padding:12px 4px;-webkit-text-stroke:.5px currentColor;gap:8px;justify-self:center}
-  .loop{display:none}
-  .nav a:nth-child(5){grid-column:1 / -1}
-  .nav a:nth-child(even){margin-top:22px}
-  .nav .star{width:9px;height:9px;order:-1}
-  .counter{position:relative;left:auto;bottom:auto;justify-content:center;margin:20px auto calc(env(safe-area-inset-bottom,0px) + 24px)}
-  .card::after{background:url(img/grain.png) 0 0/320px 320px repeat}
-  .leaving .card{transform:none;opacity:0;transition:opacity .4s}
-}
-@media (max-width:699px){ .names{display:flex} }
-@media (min-width:700px){ .names{display:contents} }
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 4px
+    }
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .bg img{transform:none}
-}
-</style>
+    /* ---------- slideshow ---------- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden
+    }
 
-<div class="bg" aria-hidden="true">
-  <img src="img/bg1.jpg" alt="" class="on">
-  <img src="img/bg2.jpg" alt="">
-</div>
-<div class="grain" aria-hidden="true"></div>
+    .bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      opacity: 0;
+      transform: scale(1.1);
+      transition: opacity 1.8s ease, transform 7.5s linear;
+      filter: grayscale(.15) contrast(1.05) brightness(.78)
+    }
 
-<div class="wrap">
-  <main class="card" id="card">
-    <span class="u cross c1"></span><span class="u cross c2"></span><span class="u cross c3"></span><span class="u cross c4"></span>
-    <a class="u se" href="index.html" aria-label="Sonya Eyvazova, home">SE</a>
-    <span class="u clock" id="clock">BARCELONA --:--</span>
+    .bg img.on {
+      opacity: 1;
+      transform: scale(1)
+    }
 
-    <div class="names">
-      <h1 class="u name">Sonya<br>Eyvazova</h1>
-      <p class="u role">Actress,<br>Model</p>
-    </div>
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .45))
+    }
 
-    <div class="u arch"><img src="img/arch.jpg" alt="Sonya Eyvazova, portrait in a white slip top"></div>
+    .grain {
+      position: fixed;
+      inset: -50%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: .16;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      animation: grain .9s steps(4) infinite
+    }
 
-    <nav class="nav" aria-label="Main">
-      <a href="photos.html" data-go style="--cx:575;--cy:120;--r:-1deg">PHOTOS</a>
-      <a href="videobook.html" data-go style="--cx:884;--cy:218;--r:1.5deg">VIDEOBOOK</a>
-      <a href="cv.html" data-go style="--cx:321;--cy:228;--r:2deg">CV</a>
-      <a href="presentation.html" data-go style="--cx:191;--cy:378;--r:-1.5deg">PRESENTATION</a>
-      <a href="contacts.html" data-go style="--cx:967;--cy:550;--r:1deg">CONTACTS</a>
-    </nav>
-  </main>
-</div>
+    @keyframes grain {
+      0% {
+        transform: translate(0, 0)
+      }
 
-<div class="counter" aria-live="off"><span id="frame">FRAME 01 / 02</span><span class="bars"><span><i></i></span><span><i></i></span></span></div>
+      25% {
+        transform: translate(-3%, 2%)
+      }
 
-<script>
-(function(){
-  // star + hand-drawn loop for each menu item; each loop gets its own wobble
-  function wobble(seed){
-    var r=function(){seed=(seed*9301+49297)%233280;return seed/233280};
-    var j=function(v,a){return (v+(r()-.5)*a).toFixed(1)};
-    return 'M'+j(14,6)+' '+j(10,6)+' C'+j(40,8)+' '+j(-2,6)+' '+j(84,8)+' '+j(2,6)+' '+j(95,4)+' '+j(30,8)+
-      ' C'+j(104,4)+' '+j(62,8)+' '+j(80,6)+' '+j(96,4)+' '+j(48,8)+' '+j(94,4)+
-      ' C'+j(16,8)+' '+j(92,4)+' '+j(-2,4)+' '+j(66,8)+' '+j(4,4)+' '+j(38,8)+
-      ' C'+j(8,4)+' '+j(18,6)+' '+j(30,6)+' '+j(6,4)+' '+j(58,8)+' '+j(8,4);
-  }
-  var star='<svg class="star" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M5 0l1 3.6L10 3 6.8 5.4 8.4 10 5 7 1.6 10l1.6-4.6L0 3l4 .6z"/></svg>';
-  document.querySelectorAll('.nav a').forEach(function(a,i){
-    a.insertAdjacentHTML('beforeend',star+'<svg class="loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="'+wobble(17+i*31)+'"/></svg>');
-    if(a.classList.contains('soon')) a.addEventListener('click',function(e){e.preventDefault()});
-  });
+      50% {
+        transform: translate(2%, -3%)
+      }
 
-  // slideshow with a real frame counter
-  var imgs=document.querySelectorAll('.bg img'), bars=document.querySelectorAll('.bars > span'), label=document.getElementById('frame');
-  var DUR=6500, cur=0, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.style.setProperty('--dur',DUR+'ms');
-  function go(n){
-    imgs[cur].classList.remove('on'); cur=n; imgs[cur].classList.add('on');
-    label.textContent='FRAME 0'+(cur+1)+' / 0'+imgs.length;
-    bars.forEach(function(b,i){b.className=i<cur?'done':''; void b.offsetWidth; if(i===cur) b.className='run'});
-  }
-  go(0); if(!reduce) setInterval(function(){go((cur+1)%imgs.length)},DUR);
+      75% {
+        transform: translate(-2%, -1%)
+      }
 
-  // Barcelona time, the one place for monospace
-  var clock=document.getElementById('clock');
-  function tick(){try{clock.textContent='BARCELONA '+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){clock.textContent='BARCELONA'}}
-  tick(); setInterval(tick,15000);
+      100% {
+        transform: translate(0, 0)
+      }
+    }
 
-  // page change: the paper card grows over the screen, then the next page opens on paper
-  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){
-    if(reduce||e.metaKey||e.ctrlKey) return; e.preventDefault();
-    var c=document.getElementById('card').getBoundingClientRect();
-    var g=Math.max(window.innerWidth/c.width, window.innerHeight/c.height)*1.15;
-    document.documentElement.style.setProperty('--grow',g.toFixed(2));
-    document.body.classList.add('leaving'); setTimeout(function(){location.href=a.getAttribute('href'); setTimeout(reset,1500)},780);
-  })});
-  // never come back to a page stuck in the 'leaving' state (back/forward cache, Safari, SE link)
-  function reset(){document.body.classList.remove('leaving')}
-  window.addEventListener('pageshow',reset); window.addEventListener('pagehide',function(){setTimeout(reset,0)});
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible') reset()});
-})();
-</script>
-</body></html>
+    /* frame counter, a real slide counter */
+    .counter {
+      position: fixed;
+      left: max(24px, env(safe-area-inset-left, 0px));
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font: 400 11px/1 var(--f-mono);
+      letter-spacing: .12em;
+      color: rgba(244, 238, 229, .85);
+      font-variant-numeric: tabular-nums
+    }
+
+    .bars {
+      display: flex;
+      gap: 12px
+    }
+
+    .bars span {
+      width: 64px;
+      height: 2px;
+      background: rgba(244, 238, 229, .25);
+      position: relative;
+      overflow: hidden
+    }
+
+    .bars span i {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      transform: scaleX(0);
+      transform-origin: left
+    }
+
+    .bars span.done i {
+      transform: scaleX(1)
+    }
+
+    .bars span.run i {
+      animation: fill var(--dur) linear forwards
+    }
+
+    @keyframes fill {
+      to {
+        transform: scaleX(1)
+      }
+    }
+
+    /* ---------- card ---------- */
+    .wrap {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 24px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 56px) max(16px, env(safe-area-inset-left, 0px))
+    }
+
+    .card {
+      position: relative;
+      width: min(1200px, 83vw, calc((100vh - 120px) * 1200 / 700));
+      aspect-ratio: 1200/700;
+      background: var(--paper);
+      border-radius: calc(36 * 100cqw / 1200);
+      container-type: inline-size;
+      overflow: hidden;
+      transform-origin: 50% 50%;
+      transition: transform .8s cubic-bezier(.7, 0, .2, 1), border-radius .8s
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      mix-blend-mode: multiply;
+      background: url(img/paper.jpg) center/cover
+    }
+
+    .u {
+      position: absolute
+    }
+
+    .cross {
+      width: calc(18 * 100cqw / 1200);
+      height: calc(18 * 100cqw / 1200)
+    }
+
+    .cross::before,
+    .cross::after {
+      content: "";
+      position: absolute;
+      background: var(--ink)
+    }
+
+    .cross::before {
+      left: 50%;
+      top: 0;
+      width: 1px;
+      height: 100%
+    }
+
+    .cross::after {
+      top: 50%;
+      left: 0;
+      height: 1px;
+      width: 100%
+    }
+
+    .c1 {
+      left: calc(31 * 100cqw / 1200);
+      top: calc(32 * 100cqw / 1200)
+    }
+
+    .c2 {
+      right: calc(31 * 100cqw / 1200);
+      top: calc(32 * 100cqw / 1200)
+    }
+
+    .c3 {
+      left: calc(31 * 100cqw / 1200);
+      bottom: calc(31 * 100cqw / 1200)
+    }
+
+    .c4 {
+      right: calc(31 * 100cqw / 1200);
+      bottom: calc(31 * 100cqw / 1200)
+    }
+
+    .se {
+      left: calc(32 * 100cqw / 1200);
+      top: calc(42 * 100cqw / 1200);
+      font: italic 400 calc(34 * 100cqw / 1200)/1 var(--f-serif)
+    }
+
+    .clock {
+      right: calc(64 * 100cqw / 1200);
+      top: calc(34 * 100cqw / 1200);
+      font: 400 calc(11 * 100cqw / 1200)/1 var(--f-mono);
+      letter-spacing: .12em;
+      color: #6d665f;
+      font-variant-numeric: tabular-nums
+    }
+
+    .arch {
+      left: calc(339 * 100cqw / 1200);
+      bottom: 0;
+      width: calc(522 * 100cqw / 1200);
+      height: calc(550 * 100cqw / 1200);
+      border-radius: 999px 999px 0 0;
+      overflow: hidden;
+      z-index: 2
+    }
+
+    .arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: block;
+      transition: transform 1.2s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .card:has(.nav a:hover) .arch img {
+      transform: scale(1.03)
+    }
+
+    .name {
+      left: calc(34 * 100cqw / 1200);
+      top: calc(458 * 100cqw / 1200);
+      margin: 0;
+      font: 400 calc(82 * 100cqw / 1200)/.86 var(--f-script);
+      color: #1d1a17;
+      rotate: -3deg
+    }
+
+    .role {
+      left: calc(958 * 100cqw / 1200);
+      top: calc(288 * 100cqw / 1200);
+      margin: 0;
+      font: 400 calc(66 * 100cqw / 1200)/.86 var(--f-script);
+      color: var(--rose);
+      rotate: -4deg
+    }
+
+    /* menu around the arch */
+    .nav a {
+      position: absolute;
+      left: calc(var(--cx) * 100cqw / 1200);
+      top: calc(var(--cy) * 100cqw / 1200);
+      translate: -50% -50%;
+      z-index: 3;
+      display: grid;
+      justify-items: center;
+      gap: calc(10 * 100cqw / 1200);
+      padding: calc(14 * 100cqw / 1200) calc(22 * 100cqw / 1200);
+      font: 400 calc(29 * 100cqw / 1200)/1 var(--f-hand);
+      letter-spacing: .2em;
+      -webkit-text-stroke: calc(.8 * 100cqw / 1200) currentColor;
+      rotate: var(--r, 0deg)
+    }
+
+    .nav .star {
+      width: calc(10 * 100cqw / 1200);
+      height: calc(10 * 100cqw / 1200);
+      color: var(--red);
+      transition: transform .5s
+    }
+
+    .nav a:hover .star,
+    .nav a:focus-visible .star {
+      transform: rotate(180deg) scale(1.4)
+    }
+
+    .loop {
+      position: absolute;
+      inset: -12% -10% -18% -12%;
+      width: 124%;
+      height: 140%;
+      overflow: visible;
+      pointer-events: none
+    }
+
+    .loop {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .6s cubic-bezier(.6, .1, .2, 1)
+    }
+
+    .loop path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      opacity: .8
+    }
+
+    .nav a:hover .loop,
+    .nav a:focus-visible .loop {
+      clip-path: inset(0 0 0 0)
+    }
+
+    .nav a.soon {
+      cursor: default
+    }
+
+    /* leaving for another page: the paper takes the whole screen */
+    .leaving .card {
+      transform: scale(var(--grow, 3));
+      border-radius: 0
+    }
+
+    .leaving .card>* {
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .leaving .counter {
+      opacity: 0
+    }
+
+    /* ---------- phone: tall card, name on top, menu below the arch ---------- */
+    @media (max-width:699px) {
+      body {
+        overflow: auto
+      }
+
+      .wrap {
+        height: auto;
+        min-height: 100%;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 28px)
+      }
+
+      .card {
+        width: 100%;
+        aspect-ratio: auto;
+        border-radius: 28px;
+        container-type: normal;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 72px 22px 64px
+      }
+
+      .u {
+        position: static
+      }
+
+      .cross {
+        position: absolute;
+        width: 16px;
+        height: 16px
+      }
+
+      .c1 {
+        left: 30px;
+        top: 24px
+      }
+
+      .c2 {
+        right: 30px;
+        top: 24px
+      }
+
+      .c3 {
+        left: 30px;
+        bottom: 24px
+      }
+
+      .c4 {
+        right: 30px;
+        bottom: 24px
+      }
+
+      .se {
+        position: absolute;
+        left: 52px;
+        top: 22px;
+        font-size: 26px
+      }
+
+      .clock {
+        position: absolute;
+        right: 56px;
+        top: 28px;
+        font-size: 10px
+      }
+
+      .names {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        justify-content: center
+      }
+
+      .name {
+        font-size: 47px;
+        rotate: -3deg
+      }
+
+      .role {
+        font-size: 40px
+      }
+
+      .arch {
+        position: relative;
+        left: auto;
+        width: min(82%, 330px);
+        height: auto;
+        aspect-ratio: 346/466;
+        margin-top: 28px
+      }
+
+      .nav {
+        position: relative;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 18px;
+        margin-top: 22px
+      }
+
+      .nav a {
+        position: relative;
+        left: auto;
+        top: auto;
+        translate: none;
+        font-size: 17px;
+        letter-spacing: .14em;
+        padding: 12px 4px;
+        -webkit-text-stroke: .5px currentColor;
+        gap: 8px;
+        justify-self: center
+      }
+
+      .loop {
+        display: none
+      }
+
+      .nav a:nth-child(5) {
+        grid-column: 1 / -1
+      }
+
+      .nav a:nth-child(even) {
+        margin-top: 22px
+      }
+
+      .nav .star {
+        width: 9px;
+        height: 9px;
+        order: -1
+      }
+
+      .counter {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        justify-content: center;
+        margin: 20px auto calc(env(safe-area-inset-bottom, 0px) + 24px)
+      }
+
+      .card::after {
+        background: url(img/grain.png) 0 0/320px 320px repeat
+      }
+
+      .leaving .card {
+        transform: none;
+        opacity: 0;
+        transition: opacity .4s
+      }
+    }
+
+    @media (max-width:699px) {
+      .names {
+        display: flex
+      }
+    }
+
+    @media (min-width:700px) {
+      .names {
+        display: contents
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .bg img {
+        transform: none
+      }
+    }
+  </style>
+
+  <div class="bg" aria-hidden="true">
+    <img src="img/bg1.jpg" alt="" class="on">
+    <img src="img/bg2.jpg" alt="">
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <main class="card" id="card">
+      <span class="u cross c1"></span><span class="u cross c2"></span><span class="u cross c3"></span><span
+        class="u cross c4"></span>
+      <a class="u se" href="index.html" aria-label="Sonya Eyvazova, home">SE</a>
+      <!-- <span class="u clock" id="clock">BARCELONA --:--</span> -->
+
+      <div class="names">
+        <h1 class="u name">Sonya<br>Eyvazova</h1>
+        <p class="u role">Actress,<br>Model</p>
+      </div>
+
+      <div class="u arch"><img src="img/arch.jpg" alt="Sonya Eyvazova, portrait in a white slip top"></div>
+
+      <nav class="nav" aria-label="Main">
+        <a href="photos.html" data-go style="--cx:575;--cy:120;--r:-1deg">PHOTOS</a>
+        <a href="videobook.html" data-go style="--cx:884;--cy:218;--r:1.5deg">VIDEOBOOK</a>
+        <a href="cv.html" data-go style="--cx:321;--cy:228;--r:2deg">CV</a>
+        <a href="presentation.html" data-go style="--cx:191;--cy:378;--r:-1.5deg">PRESENTATION</a>
+        <a href="contacts.html" data-go style="--cx:967;--cy:550;--r:1deg">CONTACTS</a>
+      </nav>
+    </main>
+  </div>
+
+  <div class="counter" aria-live="off"><span id="frame">FRAME 01 / 02</span><span
+      class="bars"><span><i></i></span><span><i></i></span></span></div>
+
+  <script>
+    (function () {
+      // star + hand-drawn loop for each menu item; each loop gets its own wobble
+      function wobble(seed) {
+        var r = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 };
+        var j = function (v, a) { return (v + (r() - .5) * a).toFixed(1) };
+        return 'M' + j(14, 6) + ' ' + j(10, 6) + ' C' + j(40, 8) + ' ' + j(-2, 6) + ' ' + j(84, 8) + ' ' + j(2, 6) + ' ' + j(95, 4) + ' ' + j(30, 8) +
+          ' C' + j(104, 4) + ' ' + j(62, 8) + ' ' + j(80, 6) + ' ' + j(96, 4) + ' ' + j(48, 8) + ' ' + j(94, 4) +
+          ' C' + j(16, 8) + ' ' + j(92, 4) + ' ' + j(-2, 4) + ' ' + j(66, 8) + ' ' + j(4, 4) + ' ' + j(38, 8) +
+          ' C' + j(8, 4) + ' ' + j(18, 6) + ' ' + j(30, 6) + ' ' + j(6, 4) + ' ' + j(58, 8) + ' ' + j(8, 4);
+      }
+      var star = '<svg class="star" viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M5 0l1 3.6L10 3 6.8 5.4 8.4 10 5 7 1.6 10l1.6-4.6L0 3l4 .6z"/></svg>';
+      document.querySelectorAll('.nav a').forEach(function (a, i) {
+        a.insertAdjacentHTML('beforeend', star + '<svg class="loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="' + wobble(17 + i * 31) + '"/></svg>');
+        if (a.classList.contains('soon')) a.addEventListener('click', function (e) { e.preventDefault() });
+      });
+
+      // slideshow with a real frame counter
+      var imgs = document.querySelectorAll('.bg img'), bars = document.querySelectorAll('.bars > span'), label = document.getElementById('frame');
+      var DUR = 6500, cur = 0, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.style.setProperty('--dur', DUR + 'ms');
+      function go(n) {
+        imgs[cur].classList.remove('on'); cur = n; imgs[cur].classList.add('on');
+        label.textContent = 'FRAME 0' + (cur + 1) + ' / 0' + imgs.length;
+        bars.forEach(function (b, i) { b.className = i < cur ? 'done' : ''; void b.offsetWidth; if (i === cur) b.className = 'run' });
+      }
+      go(0); if (!reduce) setInterval(function () { go((cur + 1) % imgs.length) }, DUR);
+
+      // // Barcelona time, the one place for monospace
+      // var clock = document.getElementById('clock');
+      // function tick() { try { clock.textContent = 'BARCELONA ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' }).format(new Date()) } catch (e) { clock.textContent = 'BARCELONA' } }
+      // tick(); setInterval(tick, 15000);
+
+      // page change: the paper card grows over the screen, then the next page opens on paper
+      document.querySelectorAll('[data-go]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (reduce || e.metaKey || e.ctrlKey) return; e.preventDefault();
+          var c = document.getElementById('card').getBoundingClientRect();
+          var g = Math.max(window.innerWidth / c.width, window.innerHeight / c.height) * 1.15;
+          document.documentElement.style.setProperty('--grow', g.toFixed(2));
+          document.body.classList.add('leaving'); setTimeout(function () { location.href = a.getAttribute('href'); setTimeout(reset, 1500) }, 780);
+        })
+      });
+      // never come back to a page stuck in the 'leaving' state (back/forward cache, Safari, SE link)
+      function reset() { document.body.classList.remove('leaving') }
+      window.addEventListener('pageshow', reset); window.addEventListener('pagehide', function () { setTimeout(reset, 0) });
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reset() });
+    })();
+  </script>
+  </body>
+
+</html>
