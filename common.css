@@ -2,7 +2,7 @@
 :root{
   --paper:#F3ECE1; --ink:#141210; --pencil:#4A4541; --faint:#8C847B; --tape:#DCCDB7; --pink:#F2A7C3; --red:#E63926;
   --f-hand:"Mynerve","Caveat","Comic Sans MS",cursive;
-  --f-serif:"Source Serif","Times New Roman",serif;
+  --f-serif:"Source Serif 4",Georgia,serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --side:max(24px,env(safe-area-inset-left,0px));
   color-scheme:light;

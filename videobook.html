@@ -1,429 +1,128 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sonya Eyvazova Videobook</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Mynerve&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="common.css">
-  <style>
-    /* Layout: title and lead, then the showreel as one wide screen, then scenes in three, self-tapes by language in four, behind the scenes as tilted phone frames. Every screen is a "coming soon" filler for now. */
-    .opening {
-      padding-block: 128px 40px
-    }
-
-    .opening h1 {
-      margin: 0;
-      font-size: clamp(84px, 12vw, 190px);
-      line-height: .88;
-      rotate: -3deg;
-      transform-origin: left;
-      -webkit-text-stroke: clamp(1.4px, .18vw, 2.8px) currentColor
-    }
-
-    .lead {
-      margin: 22px 0 0 .3em;
-      max-width: 44ch;
-      font: italic 400 clamp(20px, 1.7vw, 26px)/1.4 var(--f-serif);
-      color: var(--pencil)
-    }
-
-    .reel {
-      padding-block: 40px 96px
-    }
-
-    .reel .shot {
-      aspect-ratio: 16/9;
-      width: min(100%, 1180px);
-      --rot: -1deg
-    }
-
-    .reel .cap {
-      width: min(100%, 1180px)
-    }
-
-    .block {
-      padding-block: 72px;
-      border-top: 1px solid rgba(20, 18, 16, .15)
-    }
-
-    .block h2 {
-      margin: 0 0 12px;
-      font-size: clamp(34px, 3.4vw, 48px);
-      line-height: 1
-    }
-
-    .block .sub {
-      margin: 0 0 44px;
-      font: italic 400 19px/1.4 var(--f-serif);
-      color: var(--pencil);
-      max-width: 56ch
-    }
-
-    .grid3 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 64px 56px;
-      max-width: 1180px
-    }
-
-    .grid3 .shot {
-      aspect-ratio: 16/9
-    }
-
-    .film {
-      background: #0d0c0b
-    }
-
-    .cap.two {
-      display: block
-    }
-
-    .cap.two span {
-      display: block;
-      margin-top: 6px;
-      text-align: left
-    }
-
-    .film video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #0d0c0b
-    }
-
-    .grid3>div:nth-child(1) .shot {
-      --rot: -1.5deg
-    }
-
-    .grid3>div:nth-child(2) .shot {
-      --rot: 1deg;
-      margin-top: 28px
-    }
-
-    .grid3>div:nth-child(4) .shot {
-      --rot: 1.2deg;
-      margin-top: 28px
-    }
-
-    .grid3>div:nth-child(3) .shot {
-      --rot: -.5deg
-    }
-
-    .grid4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 48px 32px
-    }
-
-    .grid4 .shot {
-      aspect-ratio: 3/4
-    }
-
-    .grid4>div:nth-child(odd) .shot {
-      --rot: -2deg
-    }
-
-    .grid4>div:nth-child(even) .shot {
-      --rot: 1.5deg;
-      margin-top: 36px
-    }
-
-    .tape {
-      width: min(100%, 860px)
-    }
-
-    .tape .shot {
-      aspect-ratio: 16/9;
-      --rot: -.8deg
-    }
-
-    .grp {
-      margin: 8px 0 28px;
-      font-size: 24px;
-      letter-spacing: .08em;
-      color: var(--pencil);
-      font-weight: 400
-    }
-
-    .board {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 28px;
-      margin-bottom: 64px;
-      max-width: 1080px
-    }
-
-    .board .shot {
-      aspect-ratio: 3/4
-    }
-
-    .board .shot.wide {
-      grid-column: span 2;
-      aspect-ratio: auto
-    }
-
-    .board .shot:nth-child(4n+1) {
-      --rot: -2deg
-    }
-
-    .board .shot:nth-child(4n+2) {
-      --rot: 1.5deg;
-      margin-top: 18px
-    }
-
-    .board .shot:nth-child(4n+3) {
-      --rot: -.8deg
-    }
-
-    .board .shot:nth-child(4n) {
-      --rot: 2deg;
-      margin-top: -10px
-    }
-
-    .board.two {
-      margin-bottom: 0
-    }
-
-    @media (max-width:699px) {
-      .board {
-        grid-auto-flow: dense;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px 14px
-      }
-
-      .board .shot {
-        margin-top: 0 !important
-      }
-    }
-
-    .phones {
-      display: flex;
-      justify-content: center;
-      gap: clamp(24px, 5vw, 80px);
-      padding-top: 12px
-    }
-
-    .phones>div {
-      width: min(30%, 260px)
-    }
-
-    .phones .shot {
-      aspect-ratio: 9/16
-    }
-
-    .phones>div:nth-child(1) .shot {
-      --rot: -5deg
-    }
-
-    .phones>div:nth-child(2) .shot {
-      --rot: 2deg;
-      margin-top: 48px
-    }
-
-    .phones>div:nth-child(3) .shot {
-      --rot: 6deg
-    }
-
-    @media (max-width:999px) {
-      .grid4 {
-        grid-template-columns: 1fr 1fr
-      }
-    }
-
-    @media (max-width:699px) {
-      .opening {
-        padding-top: 108px
-      }
-
-      .opening h1 {
-        font-size: clamp(52px, 16vw, 84px)
-      }
-
-      .reel {
-        padding-bottom: 64px
-      }
-
-      .block {
-        padding-block: 56px
-      }
-
-      .grid3 {
-        grid-template-columns: 1fr;
-        gap: 40px
-      }
-
-      .grid3>div .shot {
-        margin-top: 0 !important
-      }
-
-      .grid4 {
-        gap: 32px 20px
-      }
-
-      .phones {
-        gap: 14px
-      }
-
-      .phones>div {
-        width: 33%
-      }
-
-      .phones>div:nth-child(2) .shot {
-        margin-top: 28px
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sonya Eyvazova Videobook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=Mynerve&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* Layout: title and lead, then the showreel as one wide screen, then scenes in three, self-tapes by language in four, behind the scenes as tilted phone frames. Every screen is a "coming soon" filler for now. */
+.opening{padding-block:128px 40px}
+.opening h1{margin:0;font-size:clamp(84px,12vw,190px);line-height:.88;rotate:-3deg;transform-origin:left;-webkit-text-stroke:clamp(1.4px,.18vw,2.8px) currentColor}
+.lead{margin:22px 0 0 .3em;max-width:44ch;font:italic 400 clamp(20px,1.7vw,26px)/1.4 var(--f-serif);color:var(--pencil)}
+.reel{padding-block:40px 96px}
+.reel .shot{aspect-ratio:16/9;width:min(100%,1180px);--rot:-1deg}
+.reel .cap{width:min(100%,1180px)}
+.block{padding-block:72px;border-top:1px solid rgba(20,18,16,.15)}
+.block h2{margin:0 0 12px;font-size:clamp(34px,3.4vw,48px);line-height:1}
+.block .sub{margin:0 0 44px;font:italic 400 19px/1.4 var(--f-serif);color:var(--pencil);max-width:56ch}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 56px;max-width:1180px}
+.grid3 .shot{aspect-ratio:16/9}
+.film{background:#0d0c0b}
+.cap.two{display:block}.cap.two span{display:block;margin-top:6px;text-align:left}
+.film video{display:block;width:100%;height:100%;object-fit:contain;background:#0d0c0b}
+.grid3 > div:nth-child(1) .shot{--rot:-1.5deg}.grid3 > div:nth-child(2) .shot{--rot:1deg;margin-top:28px}.grid3 > div:nth-child(4) .shot{--rot:1.2deg;margin-top:28px}.grid3 > div:nth-child(3) .shot{--rot:-.5deg}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px}
+.grid4 .shot{aspect-ratio:3/4}
+.grid4 > div:nth-child(odd) .shot{--rot:-2deg}.grid4 > div:nth-child(even) .shot{--rot:1.5deg;margin-top:36px}
+.tape{width:min(100%,860px)}
+.tape .shot{aspect-ratio:16/9;--rot:-.8deg}
+.grp{margin:8px 0 28px;font-size:24px;letter-spacing:.08em;color:var(--pencil);font-weight:400}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;margin-bottom:64px;max-width:1080px}
+.board .shot{aspect-ratio:3/4}
+.board .shot.wide{grid-column:span 2;aspect-ratio:auto}
+.board .shot:nth-child(4n+1){--rot:-2deg}.board .shot:nth-child(4n+2){--rot:1.5deg;margin-top:18px}.board .shot:nth-child(4n+3){--rot:-.8deg}.board .shot:nth-child(4n){--rot:2deg;margin-top:-10px}
+.board.two{margin-bottom:0}
+@media (max-width:699px){.board{grid-auto-flow:dense;grid-template-columns:1fr 1fr;gap:18px 14px}.board .shot{margin-top:0!important}}
+.phones{display:flex;justify-content:center;gap:clamp(24px,5vw,80px);padding-top:12px}
+.phones > div{width:min(30%,260px)}
+.phones .shot{aspect-ratio:9/16}
+.phones > div:nth-child(1) .shot{--rot:-5deg}.phones > div:nth-child(2) .shot{--rot:2deg;margin-top:48px}.phones > div:nth-child(3) .shot{--rot:6deg}
+@media (max-width:999px){.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:699px){
+  .opening{padding-top:108px}
+  .opening h1{font-size:clamp(52px,16vw,84px)}
+  .reel{padding-bottom:64px}
+  .block{padding-block:56px}
+  .grid3{grid-template-columns:1fr;gap:40px}.grid3 > div .shot{margin-top:0!important}
+  .grid4{gap:32px 20px}
+  .phones{gap:14px}.phones > div{width:33%}.phones > div:nth-child(2) .shot{margin-top:28px}
+}
+</style>
 </head>
-
 <body>
-  <header class="top" id="top">
-    <a class="logo" href="index.html" aria-label="Sonya Eyvazova, home">SE</a>
-    <nav class="tabs" aria-label="Main">
-      <a class="tab" href="photos.html">PHOTOS</a>
-      <a class="tab" href="videobook.html" aria-current="page">VIDEOBOOK</a>
-      <a class="tab" href="cv.html">CV</a>
-      <a class="tab" href="presentation.html">PRESENTATION</a>
-      <a class="tab" href="contacts.html">CONTACTS</a>
-    </nav>
-    <!-- <span class="clock" id="clock">BARCELONA</span> -->
-  </header>
+<header class="top" id="top">
+  <a class="logo" href="index.html" aria-label="Sonya Eyvazova, home">SE</a>
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="photos.html">PHOTOS</a>
+    <a class="tab" href="videobook.html" aria-current="page">VIDEOBOOK</a>
+    <a class="tab" href="cv.html">CV</a>
+    <a class="tab" href="presentation.html">PRESENTATION</a>
+    <a class="tab" href="contacts.html">CONTACTS</a>
+  </nav>
+</header>
 
-  <main>
-    <section class="opening pad" aria-labelledby="t">
-      <h1 id="t" class="hand">Videobook</h1>
-      <svg class="underline in" viewBox="0 0 300 40" aria-hidden="true">
-        <path d="M4 22 C60 10 120 30 180 16 S260 8 296 20 M30 32 C90 24 160 36 240 26" />
-      </svg>
-      <p class="lead">Showreel, scenes from film, series and short films, a casting self-tape and photos from set.</p>
-    </section>
+<main>
+  <section class="opening pad" aria-labelledby="t">
+    <h1 id="t" class="hand">Videobook</h1>
+    <svg class="underline in" viewBox="0 0 300 40" aria-hidden="true"><path d="M4 22 C60 10 120 30 180 16 S260 8 296 20 M30 32 C90 24 160 36 240 26"/></svg>
+    <p class="lead">Showreel, scenes from film, series and short films, a casting self-tape and photos from set.</p>
+  </section>
 
-    <section class="reel pad" aria-label="Showreel">
-      <figure class="shot">
-        <div class="clip film"><video src="video/showreel.mp4" poster="img/v-showreel.jpg" controls playsinline
-            preload="metadata" aria-label="Sonya Eyvazova showreel"></video></div>
-      </figure>
-      <p class="cap"><b>Showreel</b><span>Highlights from film, series and short films</span></p>
-    </section>
+  <section class="reel pad" aria-label="Showreel">
+    <figure class="shot"><div class="clip film"><video src="video/showreel.mp4" poster="img/v-showreel.jpg" controls playsinline preload="metadata" aria-label="Sonya Eyvazova showreel"></video></div></figure>
+    <p class="cap"><b>Showreel</b><span>Highlights from film, series and short films</span></p>
+  </section>
 
-    <section class="block pad rv" aria-labelledby="sc">
-      <h2 id="sc" class="hand">Scenes</h2>
-      <p class="sub">Film, series and short film work, in Russian and Spanish.</p>
-      <div class="grid3">
-        <div>
-          <figure class="shot">
-            <div class="clip film"><video src="video/paso-decisivo.mp4" poster="img/v-paso-decisivo.jpg" controls
-                playsinline preload="none" aria-label="Paso decisivo, short film directed by Alejandro Prieto"></video>
-            </div>
-          </figure>
-          <p class="cap two"><b>Paso decisivo</b><span>Leticia in a short film by Alejandro Prieto, written by Sonya, in
-              Spanish</span></p>
-        </div>
-        <div>
-          <figure class="shot">
-            <div class="clip film"><video src="video/broken-embraces.mp4" poster="img/v-broken-embraces.jpg" controls
-                playsinline preload="none"
-                aria-label="Remake of a scene from Broken Embraces by Pedro Almodóvar, directed by Larisa Samsonkina"></video>
-            </div>
-          </figure>
-          <p class="cap two"><b>Broken Embraces, a remake</b><span>Short film by Larisa Samsonkina after Pedro
-              Almodóvar</span></p>
-        </div>
-        <div>
-          <figure class="shot">
-            <div class="clip film"><video src="video/cicadas.mp4?v=3" poster="img/v-cicadas.jpg?v=2" controls muted loop
-                playsinline preload="none"
-                aria-label="Scenes from the series Cicadas, directed by Evgeny Stychkin"></video></div>
-          </figure>
-          <p class="cap two"><b>Cicadas</b><span>Classmate Sasha in a TV series by Evgeny Stychkin</span></p>
-        </div>
-        <div>
-          <figure class="shot">
-            <div class="clip film"><video src="video/white-list.mp4?v=3" poster="img/v-white-list.jpg?v=2" controls
-                muted loop playsinline preload="none"
-                aria-label="Scene from The White List, directed by Alisa Khazanova"></video></div>
-          </figure>
-          <p class="cap two"><b>The White List</b><span>Lucy in a feature film by Alisa Khazanova</span></p>
-        </div>
-      </div>
-    </section>
+  <section class="block pad rv" aria-labelledby="sc">
+    <h2 id="sc" class="hand">Scenes</h2>
+    <p class="sub">Film, series and short film work, in Russian and Spanish.</p>
+    <div class="grid3">
+      <div><figure class="shot"><div class="clip film"><video src="video/paso-decisivo.mp4" poster="img/v-paso-decisivo.jpg" controls playsinline preload="none" aria-label="Paso decisivo, short film directed by Alejandro Prieto"></video></div></figure><p class="cap two"><b>Paso decisivo</b><span>Leticia in a short film by Alejandro Prieto, written by Sonya, in Spanish</span></p></div>
+      <div><figure class="shot"><div class="clip film"><video src="video/broken-embraces.mp4" poster="img/v-broken-embraces.jpg" controls playsinline preload="none" aria-label="Remake of a scene from Broken Embraces by Pedro Almodóvar, directed by Larisa Samsonkina"></video></div></figure><p class="cap two"><b>Broken Embraces, a remake</b><span>Short film by Larisa Samsonkina after Pedro Almodóvar</span></p></div>
+      <div><figure class="shot"><div class="clip film"><video src="video/cicadas.mp4?v=3" poster="img/v-cicadas.jpg?v=2" controls muted loop playsinline preload="none" aria-label="Scenes from the series Cicadas, directed by Evgeny Stychkin"></video></div></figure><p class="cap two"><b>Cicadas</b><span>Classmate Sasha in a TV series by Evgeny Stychkin</span></p></div>
+      <div><figure class="shot"><div class="clip film"><video src="video/white-list.mp4?v=3" poster="img/v-white-list.jpg?v=2" controls muted loop playsinline preload="none" aria-label="Scene from The White List, directed by Alisa Khazanova"></video></div></figure><p class="cap two"><b>The White List</b><span>Lucy in a feature film by Alisa Khazanova</span></p></div>
+    </div>
+  </section>
 
-    <section class="block pad rv" aria-labelledby="st">
-      <h2 id="st" class="hand">Self-tapes</h2>
-      <p class="sub">Recorded at home for castings.</p>
-      <div class="tape">
-        <figure class="shot">
-          <div class="clip film"><video src="video/self-tape-german-project.mp4" poster="img/v-self-tape.jpg?v=2"
-              controls playsinline preload="none" aria-label="Casting self-tape for One Last Summer"></video></div>
-        </figure>
-        <p class="cap two"><b>Casting self-tape</b><span>For One Last Summer by Julie, a German project</span></p>
-      </div>
-    </section>
+  <section class="block pad rv" aria-labelledby="st">
+    <h2 id="st" class="hand">Self-tapes</h2>
+    <p class="sub">Recorded at home for castings.</p>
+    <div class="tape"><figure class="shot"><div class="clip film"><video src="video/self-tape-german-project.mp4" poster="img/v-self-tape.jpg?v=2" controls playsinline preload="none" aria-label="Casting self-tape for One Last Summer"></video></div></figure><p class="cap two"><b>Casting self-tape</b><span>For One Last Summer by Julie, a German project</span></p></div>
+  </section>
 
-    <section class="block pad rv" aria-labelledby="bt">
-      <h2 id="bt" class="hand">Behind the scenes</h2>
-      <p class="sub">Photos from Spanish projects.</p>
-      <h3 class="grp hand">21 días, short film</h3>
-      <div class="board">
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest1.jpg" alt="Sonya Eyvazova behind the scenes of 21 días"
-              loading="lazy"></div>
-        </figure>
-        <figure class="shot wide">
-          <div class="clip"><img src="img/bts-fest2.jpg" alt="Sonya Eyvazova behind the scenes of 21 días"
-              loading="lazy"></div>
-        </figure>
-      </div>
-      <h3 class="grp hand">La búsqueda, short film by Oksana Savchuk</h3>
-      <div class="board">
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest3.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda"
-              loading="lazy"></div>
-        </figure>
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest4.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda"
-              loading="lazy"></div>
-        </figure>
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest5.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda"
-              loading="lazy"></div>
-        </figure>
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest7.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda"
-              loading="lazy"></div>
-        </figure>
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest6.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda"
-              loading="lazy"></div>
-        </figure>
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-fest8.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda"
-              loading="lazy"></div>
-        </figure>
-      </div>
-      <h3 class="grp hand">Antigone, TAI, Madrid</h3>
-      <div class="board two">
-        <figure class="shot wide">
-          <div class="clip"><img src="img/bts-antigone1.jpg" alt="Sonya Eyvazova on stage in Antigone" loading="lazy">
-          </div>
-        </figure>
-        <figure class="shot">
-          <div class="clip"><img src="img/bts-antigone2.jpg" alt="Curtain call of Antigone" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
+  <section class="block pad rv" aria-labelledby="bt">
+    <h2 id="bt" class="hand">Behind the scenes</h2>
+    <p class="sub">Photos from Spanish projects.</p>
+    <h3 class="grp hand">21 días, short film</h3>
+    <div class="board">
+      <figure class="shot"><div class="clip"><img src="img/bts-fest1.jpg" alt="Sonya Eyvazova behind the scenes of 21 días" loading="lazy"></div></figure>
+      <figure class="shot wide"><div class="clip"><img src="img/bts-fest2.jpg" alt="Sonya Eyvazova behind the scenes of 21 días" loading="lazy"></div></figure>
+    </div>
+    <h3 class="grp hand">La búsqueda, short film by Oksana Savchuk</h3>
+    <div class="board">
+      <figure class="shot"><div class="clip"><img src="img/bts-fest3.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda" loading="lazy"></div></figure>
+      <figure class="shot"><div class="clip"><img src="img/bts-fest4.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda" loading="lazy"></div></figure>
+      <figure class="shot"><div class="clip"><img src="img/bts-fest5.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda" loading="lazy"></div></figure>
+      <figure class="shot"><div class="clip"><img src="img/bts-fest7.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda" loading="lazy"></div></figure>
+      <figure class="shot"><div class="clip"><img src="img/bts-fest6.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda" loading="lazy"></div></figure>
+      <figure class="shot"><div class="clip"><img src="img/bts-fest8.jpg" alt="Sonya Eyvazova behind the scenes of La búsqueda" loading="lazy"></div></figure>
+    </div>
+    <h3 class="grp hand">Antigone, TAI, Madrid</h3>
+    <div class="board two">
+      <figure class="shot wide"><div class="clip"><img src="img/bts-antigone1.jpg" alt="Sonya Eyvazova on stage in Antigone" loading="lazy"></div></figure>
+      <figure class="shot"><div class="clip"><img src="img/bts-antigone2.jpg" alt="Curtain call of Antigone" loading="lazy"></div></figure>
+    </div>
+  </section>
 
-    <footer class="end pad">
-      <a href="index.html">Back to the main page</a>
-      <a href="cv.html">CV →</a>
-    </footer>
-  </main>
-  <script src="common.js"></script>
+  <footer class="end pad">
+    <a href="index.html">Back to the main page</a>
+    <a href="cv.html">CV →</a>
+  </footer>
+</main>
+<script src="common.js"></script>
 </body>
-
 </html>
